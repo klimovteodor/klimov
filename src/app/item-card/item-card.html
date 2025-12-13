@@ -1,0 +1,8 @@
+<div class="card" [ngClass]="{ 'out': !item.inStock }">
+  <h3>{{ item.name }}</h3>
+  <p><b>Бренд:</b> {{ item.brand }}</p>
+  <p><b>Ціна:</b> {{ item.price }} грн</p>
+  <p><b>Стан:</b> {{ item.inStock ? 'Доступний' : 'Продано' }}</p>
+  <p *ngIf="!item.inStock" class="badge">Немає в наявності</p>
+<button type="button" (click)="onDetailsClick()">Детальніше</button>
+</div>
