@@ -1,0 +1,34 @@
+<h2>Додати гаджет</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="form">
+  <label>
+    Назва*
+    <input type="text" formControlName="name" />
+  </label>
+  <small class="error" *ngIf="isSubmitted && f.name.invalid">
+    Назва обов’язкова (мінімум 2 символи).
+  </small>
+
+  <label>
+    Бренд*
+    <input type="text" formControlName="brand" />
+  </label>
+  <small class="error" *ngIf="isSubmitted && f.brand.invalid">
+    Бренд обов’язковий.
+  </small>
+
+  <label>
+    Ціна (грн)*
+    <input type="number" formControlName="price" />
+  </label>
+  <small class="error" *ngIf="isSubmitted && f.price.invalid">
+    Вкажіть ціну більше 0.
+  </small>
+
+  <label class="row">
+    <input type="checkbox" formControlName="inStock" />
+    В наявності
+  </label>
+
+  <button type="submit">Зберегти</button>
+</form>

@@ -1,0 +1,5 @@
+.form { max-width: 420px; display: grid; gap: 10px; }
+label { display: grid; gap: 6px; }
+.row { display: flex; align-items: center; gap: 8px; }
+.error { color: #c62828; }
+button { padding: 10px 14px; border-radius: 10px; border: 1px solid #ddd; cursor: pointer; }

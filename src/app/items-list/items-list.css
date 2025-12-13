@@ -9,4 +9,25 @@
   border: 1px solid #ddd;
   border-radius: 10px;
 }
+.actions {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 24px;
+}
+
+.add-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #6a0dad;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: #5800a8;
+  transform: translateY(-2px);
+}
+
 

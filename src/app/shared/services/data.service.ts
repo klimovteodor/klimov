@@ -16,6 +16,16 @@ export class DataService {
   private readonly itemsSubject = new BehaviorSubject<Gadget[]>(this.items);
   readonly items$ = this.itemsSubject.asObservable();
 
+  addItem(item: Omit<Gadget, 'id'>): void {
+    const current = this.itemsSubject.value;
+    const nextId = current.length ? Math.max(...current.map(x => x.id)) + 1 : 1;
+
+    const newItem: Gadget = { id: nextId, ...item };
+
+    const updated = [newItem, ...current];
+    this.itemsSubject.next(updated);
+  }
+
 
   getItems(): Observable<Gadget[]> {
     return of(this.items);

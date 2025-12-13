@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
-
+import { RouterLink } from '@angular/router';
 import { Gadget } from '../shared/models/gadget.model';
 import { ItemCardComponent } from '../item-card/item-card';
 import { DataService } from '../shared/services/data.service';
@@ -10,19 +10,19 @@ import { DataService } from '../shared/services/data.service';
 @Component({
   selector: 'app-items-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ItemCardComponent],
+  imports: [CommonModule, FormsModule, RouterLink,ItemCardComponent],
   templateUrl: './items-list.html',
   styleUrls: ['./items-list.css'],
 })
 export class ItemsListComponent implements OnInit {
   searchTerm = '';
-  filteredItems$!: Observable<Gadget[]>; // <-- ініціалізуємо в ngOnInit
+  filteredItems$!: Observable<Gadget[]>; //
 
   constructor(private readonly dataService: DataService) {}
 
   ngOnInit(): void {
-    this.filteredItems$ = this.dataService.items$; // <-- тут вже можна
-    this.dataService.getItems().subscribe(); // ініціалізує дані в сервісі
+    this.filteredItems$ = this.dataService.items$; //
+    this.dataService.getItems().subscribe(); //
   }
 
   onSearchChange(value: string): void {

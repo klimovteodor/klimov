@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { LayoutComponent } from './layout/layout';
+import { ItemFormComponent } from './item-form/item-form';
 import { ItemsListComponent } from './items-list/items-list';
 import { ItemDetailsComponent } from './item-details/item-details';
 
@@ -8,7 +9,8 @@ export const routes: Routes = [
     path: '',
     component: LayoutComponent,
     children: [
-      { path: '', redirectTo: 'items', pathMatch: 'full' }, // щоб головна вела на список
+      { path: 'items/new', component: ItemFormComponent },
+      { path: '', redirectTo: 'items', pathMatch: 'full' },
       { path: 'items', component: ItemsListComponent },
       { path: 'items/:id', component: ItemDetailsComponent },
     ],
