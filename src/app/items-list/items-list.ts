@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Gadget } from '../shared/models/gadget.model';
 import { ItemCardComponent } from '../item-card/item-card';
+import { DataService } from '../shared/services/data.service';
 
 @Component({
   selector: 'app-items-list',
@@ -11,26 +12,28 @@ import { ItemCardComponent } from '../item-card/item-card';
   templateUrl: './items-list.html',
   styleUrls: ['./items-list.css'],
 })
+export class ItemsListComponent implements OnInit {
 
-export class ItemsListComponent {
   searchTerm = '';
+  items: Gadget[] = [];
 
-  items: Gadget[] = [
-    { id: 1, name: 'Smart Watch X', brand: 'Apple', price: 1999, inStock: true },
-    { id: 2, name: 'Wireless Headphones Pro', brand: 'Sony', price: 4999, inStock: false },
-    { id: 3, name: 'Power Bank 20000mAh', brand: 'Anker', price: 1299, inStock: true },
-    { id: 4, name: 'iPhone 13', brand : 'Apple' , price: 20000, inStock: false},
-  ];
+  constructor(private dataService: DataService) {}
+
+  ngOnInit(): void {
+    this.items = this.dataService.getItems();
+  }
+
   get filteredItems(): Gadget[] {
     const q = this.searchTerm.trim().toLowerCase();
     if (!q) return this.items;
 
     return this.items.filter(x =>
-      x.name.toLowerCase().includes(q) || x.brand.toLowerCase().includes(q)
+      x.name.toLowerCase().includes(q) ||
+      x.brand.toLowerCase().includes(q)
     );
   }
 
   onItemSelected(item: Gadget): void {
-    console.log('Обраний елемент:', item); //
+    console.log('Обраний елемент:', item);
   }
 }
