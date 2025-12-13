@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Gadget } from '../shared/models/gadget.model';
 
@@ -10,5 +10,11 @@ import { Gadget } from '../shared/models/gadget.model';
   styleUrls: ['./item-card.css'],
 })
 export class ItemCardComponent {
-  @Input() item!: Gadget;
+  @Input() item!: Gadget; //  офіційно оголошено
+
+  @Output() selected = new EventEmitter<Gadget>(); // подія вибору
+
+  onDetailsClick(): void {
+    this.selected.emit(this.item);
+  }
 }
