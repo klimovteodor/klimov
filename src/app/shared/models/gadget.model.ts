@@ -5,4 +5,5 @@ export interface Gadget {
   price: number;
   imageUrl?: string;
   inStock: boolean;
+  description?: string;
 }

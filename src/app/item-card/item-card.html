@@ -1,4 +1,8 @@
-<div class="card" [ngClass]="{ inactive: !item.inStock }">
+<div
+  class="card"
+  appHoverHighlight="rgba(255, 105, 180, 0.10)"
+  [ngClass]="{ inactive: !item.inStock }"
+>
   <h3>{{ item.name }}</h3>
 
   <p><b>Бренд:</b> {{ item.brand }}</p>
@@ -18,4 +22,7 @@
   <ng-template #inactiveBlock>
     <p class="badge">Товар неактивний</p>
   </ng-template>
+
+  <p *ngIf="item.description as d">{{ d | truncate:60 }}</p>
+
 </div>

@@ -10,7 +10,7 @@
 
 <div class="grid">
   <app-item-card
-    *ngFor="let g of filteredItems"
+    *ngFor="let g of (filteredItems$ | async); trackBy: trackById"
     [item]="g"
   ></app-item-card>
 </div>
