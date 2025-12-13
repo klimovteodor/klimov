@@ -1,1 +1,9 @@
 .card { border: 1px solid #ddd; padding: 8px; border-radius: 10px; }
+.badge {
+  margin-top: 8px;          /* невеликий відступ зверху */
+  text-align: center;
+  font-size: 14px;
+  color: #c62828;
+  white-space: nowrap;
+}
+.out { opacity: 0.8; }
