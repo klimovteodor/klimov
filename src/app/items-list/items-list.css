@@ -1,0 +1,33 @@
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.MainTitle {text-align: center;}
+.search {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 10px auto 18px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+.actions {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 24px;
+}
+
+.add-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: #6a0dad;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: #5800a8;
+  transform: translateY(-2px);
+}
+
+

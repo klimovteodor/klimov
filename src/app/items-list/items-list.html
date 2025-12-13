@@ -1,0 +1,22 @@
+<h2 class="MainTitle">Список гаджетів доступних до покупки</h2>
+
+<input
+  class="search"
+  type="text"
+  placeholder="Пошук за назвою або брендом..."
+  [(ngModel)]="searchTerm"
+  (ngModelChange)="onSearchChange($event)"
+/>
+
+<div class="grid">
+  <app-item-card
+    *ngFor="let g of (filteredItems$ | async); trackBy: trackById"
+    [item]="g"
+  ></app-item-card>
+</div>
+
+<div class="actions">
+  <a routerLink="/items/new" class="add-btn">
+    + Додати товар
+  </a>
+</div>
