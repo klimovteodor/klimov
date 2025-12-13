@@ -16,13 +16,13 @@ import { DataService } from '../shared/services/data.service';
 })
 export class ItemsListComponent implements OnInit {
   searchTerm = '';
-  filteredItems$!: Observable<Gadget[]>; // <-- ініціалізуємо в ngOnInit
+  filteredItems$!: Observable<Gadget[]>; 
 
   constructor(private readonly dataService: DataService) {}
 
   ngOnInit(): void {
-    this.filteredItems$ = this.dataService.items$; // <-- тут вже можна
-    this.dataService.getItems().subscribe(); // ініціалізує дані в сервісі
+    this.filteredItems$ = this.dataService.items$; 
+    this.dataService.getItems().subscribe(); 
   }
 
   onSearchChange(value: string): void {
