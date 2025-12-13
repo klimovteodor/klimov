@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Gadget } from '../models/gadget.model';
+import { map } from 'rxjs/operators'; // або import { map } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class DataService {
@@ -34,5 +35,11 @@ export class DataService {
     );
 
     this.itemsSubject.next(filtered);
+  }
+
+  getItemById(id: number): Observable<Gadget | undefined> {
+    return this.getItems().pipe(
+      map(items => items.find(x => x.id === id))
+    );
   }
 }

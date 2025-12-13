@@ -16,35 +16,31 @@ import { DataService } from '../shared/services/data.service';
 })
 export class ItemsListComponent implements OnInit, OnDestroy {
   searchTerm = '';
-  items: Gadget[] = [];
+
+  filteredItems: Gadget[] = [];
 
   private readonly destroy$ = new Subject<void>();
 
-  constructor(private dataService: DataService) {}
+  constructor(private readonly dataService: DataService) {}
 
   ngOnInit(): void {
-
     this.dataService.getItems()
       .pipe(takeUntil(this.destroy$))
-      .subscribe(items => {
-      });
-
+      .subscribe();
 
     this.dataService.items$
       .pipe(takeUntil(this.destroy$))
-      .subscribe(list => {
-        this.items = list;
-      });
+      .subscribe(list => this.filteredItems = list);
+  }
+
+  onSearchChange(value: string): void {
+    this.searchTerm = value;
+    this.dataService.filterItems(value);
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-  }
-
-
-  onSearchChange(value: string): void {
-    this.dataService.filterItems(value);
   }
 
   onItemSelected(item: Gadget): void {
