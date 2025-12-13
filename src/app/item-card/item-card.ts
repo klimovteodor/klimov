@@ -10,9 +10,9 @@ import { Gadget } from '../shared/models/gadget.model';
   styleUrls: ['./item-card.css'],
 })
 export class ItemCardComponent {
-  @Input() item!: Gadget; //  офіційно оголошено
+  @Input() item!: Gadget;
 
-  @Output() selected = new EventEmitter<Gadget>(); // подія вибору
+  @Output() selected = new EventEmitter<Gadget>();
 
   onDetailsClick(): void {
     this.selected.emit(this.item);

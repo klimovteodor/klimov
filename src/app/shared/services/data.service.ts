@@ -1,19 +1,38 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Gadget } from '../models/gadget.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class DataService {
 
-  private items: Gadget[] = [
+  private readonly items: Gadget[] = [
     { id: 1, name: 'Smart Watch X', brand: 'Apple', price: 1999, inStock: true },
     { id: 2, name: 'Wireless Headphones Pro', brand: 'Sony', price: 4999, inStock: false },
     { id: 3, name: 'Power Bank 20000mAh', brand: 'Anker', price: 1299, inStock: true },
     { id: 4, name: 'iPhone 13', brand: 'Apple', price: 20000, inStock: false },
   ];
 
-  getItems(): Gadget[] {
-    return this.items;
+  private readonly itemsSubject = new BehaviorSubject<Gadget[]>(this.items);
+  readonly items$ = this.itemsSubject.asObservable();
+
+
+  getItems(): Observable<Gadget[]> {
+    return of(this.items);
+  }
+
+
+  filterItems(query: string): void {
+    const q = query.trim().toLowerCase();
+
+    if (!q) {
+      this.itemsSubject.next(this.items);
+      return;
+    }
+
+    const filtered = this.items.filter(x =>
+      x.name.toLowerCase().includes(q) || x.brand.toLowerCase().includes(q)
+    );
+
+    this.itemsSubject.next(filtered);
   }
 }
