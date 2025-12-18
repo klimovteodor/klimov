@@ -1,0 +1,12 @@
+<a routerLink="/items">← Назад до списку</a>
+
+<div *ngIf="item; else notFound" class="card">
+  <h2>{{ item.name }}</h2>
+  <p><b>Бренд:</b> {{ item.brand }}</p>
+  <p><b>Ціна:</b> {{ item.price }} грн</p>
+  <p><b>Стан:</b> {{ item.inStock ? 'Доступно' : 'Немає в наявності' }}</p>
+</div>
+
+<ng-template #notFound>
+  <p>Елемент не знайдено.</p>
+</ng-template>
